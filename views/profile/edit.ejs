@@ -1,0 +1,45 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="container mt-4">
+  <div class="card shadow p-4 rounded-6">
+    <h3 class="mb-4">Edit Profile</h3>
+
+    <form action="/profile/<%= user._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+      
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" name="user[username]" value="<%= user.username %>" required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="user[email]" value="<%= user.email %>" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input type="text" class="form-control" id="phone" name="user[phone]" value="<%= user.phone || '' %>">
+      </div>
+
+      <!-- Bio -->
+      <div class="mb-3">
+        <label for="bio" class="form-label">Bio</label>
+        <textarea class="form-control" id="bio" name="user[bio]" rows="3"><%= user.bio || '' %></textarea>
+      </div>
+
+      <!-- Profile Picture -->
+      <div class="mb-3">
+        <label for="profilePic" class="form-label">Profile Picture</label>
+        <input type="file" class="form-control" id="profilePic" name="profilePic">
+      </div>
+
+      <!-- Buttons -->
+      <button type="submit" class="btn btn-success">Save Changes</button>
+      <a href="/profile/<%= user._id %>" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+<br><br><br>

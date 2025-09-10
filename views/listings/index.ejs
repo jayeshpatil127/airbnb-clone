@@ -1,0 +1,181 @@
+<% layout('/layouts/boilerplate') -%> 
+
+<!-- <h1>All Listings</h1> -->
+<!--<form method="get"action="/listings/new">
+    <button>create New Listing</button>
+</form>-->
+<style>
+  #filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter {
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    opacity: 0.7;
+  }
+
+  .filter:hover {
+    opacity: 1; 
+  }
+
+  .filter p {
+    font-size: 0.8rem;
+  }
+  .tax-info {
+    display: none;
+  }
+  .tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 2.5rem;
+    padding: 1rem;
+    margin-left: 5rem;
+    display: flex;
+    align-items: center;
+  }
+</style>
+
+
+
+
+  <div id="filters">
+  <div class="filter">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>Trending</p>
+  </div>
+  <div class="filter">
+  <div><i class="fa-solid fa-bed"></i></div>
+  <p>Room</p>
+  </div>
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Iconic cities</p>
+  </div>
+  <div class="filter">
+  <div><i class="fa-solid fa-mountain"></i></div>
+  <p>Mountains</p>
+  </div>
+  <div class="filter">
+    <div><i class="fa-solid fa-fort-awesome"></i></div>
+    <p>Castles</p>
+  </div>
+  <div class="filter">
+  <div><i class="fa-solid fa-person-swimming"></i></div>
+  <p>Amazing pools</p>
+  </div>
+  <div class="filter">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>Farms</p>
+  </div>
+  <div class="filter">
+  <div><i class="fa-solid fa-person-swimming"></i></div>
+  <p>Arctic</p>
+  </div>
+
+
+
+  <div class="filter">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+  </div>
+  <div class="filter">
+  <div><i class="fa-solid fa-snowflake"></i></div>
+  <p>Boats</p>
+  </div>
+  <div class="tax-toggle">
+  <div class="form-check-reverse form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">display total after taxes</label>
+</div>
+ </div>
+</div>
+
+
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4 mt-3">
+  <% for(let listing of allListing) { %>
+    <div class="col">
+      <a href="/listings/<%= listing._id %>" class="listing-link text-decoration-none text-dark">
+        <div class="card listing-card shadow-sm card-hover">
+          
+          <!-- Heart (Favorite) Icon -->
+          <span class="favorite-icon">
+            <i class="fa-regular fa-heart"></i>
+          </span>
+
+          <!-- Image -->
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem; "/>
+          
+          <!-- Card Body -->
+          <div class="card-body">
+            <p class="card-text mb-1">
+              <b><%= listing.title %></b>
+            </p>
+            <p class="card-text">
+              &#8377;<%= listing.price %> / night
+              <i class="tax-info"> &nbsp; +18% GST</i>
+            </p>
+          </div>
+        </div>
+      </a>
+    </div>
+  <% } %>
+</div>
+
+
+<style>
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Heart Icon */
+.favorite-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 22px;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 6px;
+  transition: 0.3s ease;
+}
+.favorite-icon:hover {
+  color: red;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+</style>
+
+
+<script>
+ let taxSwitch = document.getElementById("switchCheckDefault");
+
+taxSwitch.addEventListener("click", () => {
+  let taxInfo = document.getElementsByClassName("tax-info");
+  for (let info of taxInfo) {
+    if (info.style.display !== "inline") {
+      info.style.display = "inline";
+    } else {
+      info.style.display = "none";
+    }
+  }
+});
+
+  
+</script>
+
+
+
+
+  

@@ -1,0 +1,82 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="row mt-5">
+  <div class="col-md-6 offset-md-3">
+    <div class="card shadow-lg rounded-4 card-hover">
+      <div class="card-header text-center  text-black">
+        <h2 class="mb-0">Signup on Wanderlust</h2>
+      </div>
+      <div class="card-body p-4">
+        <!-- Signup form -->
+        <form action="/signup" method="POST" class="needs-validation" novalidate>
+          
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input
+              name="username"
+              id="username"
+              type="text"
+              class="form-control"
+              required
+            />
+            <div class="valid-feedback">Looks good!</div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              name="email"
+              id="email"
+              type="email"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <!-- Submit button -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success btn-lg">
+              Signup
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="card-footer text-center">
+        <small><b>Already have an account?</b> <a href="/login">Login</a></small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+  }
+  .card-hover:active,
+  .card-hover:focus {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+</style>
+
+
+
